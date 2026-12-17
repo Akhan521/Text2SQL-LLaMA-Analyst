@@ -57,7 +57,7 @@ Whether you're here to explore my demo or dive into my codebase, I’ve made it 
 
 If you'd like to **try the model without installing anything**, open my interactive Colab demo below:
 
-👉🏻 [Open my Colab Demo](https://colab.research.google.com/drive/1ISQ9jpYCEMQQ6WSKRqF60p3ZIEsJuuFo?usp=sharing)
+[Open my Colab Demo](https://colab.research.google.com/drive/1ISQ9jpYCEMQQ6WSKRqF60p3ZIEsJuuFo?usp=sharing)
 
 This notebook lets you:
 - Run inference with my fine-tuned model hosted on Hugging Face 
@@ -117,8 +117,8 @@ Here are the 3 biggest things I learned from this project:
 
 Thank you for reading about my project and sharing your time with me! I'd love to hear your feedback, ideas, or advice you may have for me.
 
-- 📬 **GitHub**: View my GitHub profile [here](https://github.com/Akhan521).
-- 💼 **LinkedIn**: [Connect with me](https://www.linkedin.com/in/aamir-khan-aak521/) to chat about this project or others like it.
-- 📓 **Portfolio**: Explore more of my work at [https://aamir-khans-portfolio.vercel.app/](https://aamir-khans-portfolio.vercel.app/).
+- **GitHub**: View my GitHub profile [here](https://github.com/Akhan521).
+- **LinkedIn**: [Connect with me](https://www.linkedin.com/in/aamir-khan-aak521/) to chat about this project or others like it.
+- **Portfolio**: Explore more of my work at [https://aamir-khans-portfolio.vercel.app/](https://aamir-khans-portfolio.vercel.app/).
 
 
