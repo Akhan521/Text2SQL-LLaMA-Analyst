@@ -1,12 +1,15 @@
-# 🦙 Text2SQL LLaMA Analyst
+# Text2SQL LLaMA Analyst
 
-*Transforming natural language into SQL queries with a fine-tuned LLaMA-2 model.*
+LLaMA-2-7B, fine-tuned to turn plain-English questions into SQL.
 
-My project fine-tunes the powerful `LLaMA-2-7B` model to translate natural language questions into SQL, a real-world application of adapting large language models (LLMs) for domain-specific reasoning. By combining LoRA (Low-Rank Adaptation), 4-bit quantization, and lightweight training, my project delivers strong results while maintaining efficient compute usage (even on limited resources like Google Colab).
+I used LoRA and 4-bit quantization so the model could be fine-tuned on limited hardware like Google Colab. It doesn't always get the query exactly right, but it learns the shape of the SQL it should write. You can see an example in the demo.
 
-This was an insightful exploration of how to make LLMs more useful, efficient, and task-aware. If you're curious about NLP applications in databases, fine-tuning with PEFT (Parameter-Efficient Fine-Tuning) techniques, or just want to see what LLaMA can do when tuned for a specific task, you're in the right place.
+[Live Colab demo](https://colab.research.google.com/drive/1ISQ9jpYCEMQQ6WSKRqF60p3ZIEsJuuFo?usp=sharing)
 
-⚙️ [Live Colab Demo](https://colab.research.google.com/drive/1ISQ9jpYCEMQQ6WSKRqF60p3ZIEsJuuFo?usp=sharing)
+## LoRA and 4-bit quantization, briefly
+
+- **LoRA (Low-Rank Adaptation):** instead of retraining all 7 billion of the model's weights, LoRA freezes them and trains a small set of extra weights added alongside. You get most of the benefit of full fine-tuning for a fraction of the memory and time.
+- **4-bit quantization:** each of the model's weights is stored in 4 bits instead of 16, so the model takes about a quarter of the memory. That's what lets a 7B model fit on a single Colab GPU, at the cost of a little accuracy.
 
 ## 🗺️ Motivation & Learning Journey
 
