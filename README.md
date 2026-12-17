@@ -11,7 +11,7 @@ I used LoRA and 4-bit quantization so the model could be fine-tuned on limited h
 - **LoRA (Low-Rank Adaptation):** instead of retraining all 7 billion of the model's weights, LoRA freezes them and trains a small set of extra weights added alongside. You get most of the benefit of full fine-tuning for a fraction of the memory and time.
 - **4-bit quantization:** each of the model's weights is stored in 4 bits instead of 16, so the model takes about a quarter of the memory. That's what lets a 7B model fit on a single Colab GPU, at the cost of a little accuracy.
 
-## 🗺️ Motivation & Learning Journey
+## Motivation & Learning Journey
 
 I’ve always been fascinated by the challenge of bridging natural language and structured data. SQL is one of the most widely used query languages, but crafting coherent queries can be intimidating for non-technical users. One of my goals was to explore how a large language model like `LLaMA-2-7B` could be fine-tuned to generate coherent SQL queries from plain English questions, making database access as simple as asking a question.
 
@@ -24,24 +24,24 @@ Along the way, I gained a deeper understanding of:
 
 This project gave me a glimpse into practical and real-world applications of fine-tuned LLMs in domain-specific tasks, while also emphasizing the importance of efficiency in handling large models. 
 
-## 🛠️ Technical Highlights
+## Technical Highlights
 
 To fine-tune `LLaMA-2-7B` for translating natural language questions into SQL queries, I combined several cutting-edge techniques that made this project efficient and scalable:
 
-### ⚡ LoRA (Low-Rank Adaptation)
+### LoRA (Low-Rank Adaptation)
 Instead of updating every parameter in the 7B-parameter LLaMA model, I used **LoRA** to inject a small number of trainable matrices into key attention and feed-forward layers. This drastically reduced training time and memory usage while still enabling the model to learn the task effectively.
 
 - Targeted modules: `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`
 - Benefits: Trainability on limited hardware, no full model overwrite
 
-### 🧠 Quantization (4-bit)
+### Quantization (4-bit)
 To further reduce the model's memory footprint, I loaded the model using **4-bit quantization (NF4)**. This allowed me to load and fine-tune LLaMA-2 on a free Colab GPU without running out of memory.
 
 - Compute dtype: `float16` (balance between speed and precision)
 - Storage: 4-bit weights using `bitsandbytes` backend
 - Trade-off: Slight degradation in raw accuracy but vastly improved accessibility
 
-### 📊 Dataset & Task
+### Dataset & Task
 I fine-tuned on the `ChrisHayduk/Llama-2-SQL-Dataset`, which includes natural language questions alongside their target SQL queries. The task is **causal language modeling (CLM)**, where the model learns to predict SQL completions based on the input prompt.
 
 - Input format: `"### Instruction: ... \n### Input: ... \n### Response: "`
@@ -49,11 +49,11 @@ I fine-tuned on the `ChrisHayduk/Llama-2-SQL-Dataset`, which includes natural la
 
 My approach highlights the potential of **task-specific fine-tuning** for enabling users to interact with structured data using natural language.
 
-## 🚀 Getting Started
+## Getting Started
 
 Whether you're here to explore my demo or dive into my codebase, I’ve made it easy to get started.
 
-### 🔗 Option 1: Try the Demo Instantly (No Setup Required)
+### Option 1: Try the Demo Instantly (No Setup Required)
 
 If you'd like to **try the model without installing anything**, open my interactive Colab demo below:
 
@@ -65,7 +65,7 @@ This notebook lets you:
 - See how natural language is translated into structured database queries 
 
 
-### 💻 Option 2: Run Locally or Customize the Project
+### Option 2: Run Locally or Customize the Project
 
 If you want to explore the code or retrain the model:
 
@@ -100,7 +100,7 @@ If you want to explore the code or retrain the model:
 
 All core functionality (loading the tokenizer, quantized model loading, data preprocessing, and text generation) is modular and found in the `src/` directory. Feel free to reuse or adapt them in your own projects!
 
-## 📌 Key Takeaways
+## Key Takeaways
 
 Here are the 3 biggest things I learned from this project:
 
@@ -113,7 +113,7 @@ Here are the 3 biggest things I learned from this project:
 3. **Building for Others Is Powerful**  
    Creating an interactive Colab demo taught me how to make complex ML topics accessible by turning raw models into tools others can actually use.
 
-## 🤝🏻 Get in Touch
+## Get in Touch
 
 Thank you for reading about my project and sharing your time with me! I'd love to hear your feedback, ideas, or advice you may have for me.
 
