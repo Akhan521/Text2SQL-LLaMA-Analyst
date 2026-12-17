@@ -11,25 +11,25 @@ I used LoRA and 4-bit quantization so the model could be fine-tuned on limited h
 - **LoRA (Low-Rank Adaptation):** instead of retraining all 7 billion of the model's weights, LoRA freezes them and trains a small set of extra weights added alongside. You get most of the benefit of full fine-tuning for a fraction of the memory and time.
 - **4-bit quantization:** each of the model's weights is stored in 4 bits instead of 16, so the model takes about a quarter of the memory. That's what lets a 7B model fit on a single Colab GPU, at the cost of a little accuracy.
 
-## Motivation & Learning Journey
+## Why I Built It and What I Learned
 
 I’ve always been fascinated by the challenge of bridging natural language and structured data. SQL is one of the most widely used query languages, but crafting coherent queries can be intimidating for non-technical users. One of my goals was to explore how a large language model like `LLaMA-2-7B` could be fine-tuned to generate coherent SQL queries from plain English questions, making database access as simple as asking a question.
 
-My project started with questions like **How can we take a general-purpose LLM and specialize it efficiently for a niche but practical task like Text-to-SQL?**. I experimented with fine-tuning techniques, including **LoRA (Low-Rank Adaptation)**, which allowed me to train efficiently on limited hardware, and **quantization**, which reduced memory usage without significantly hurting performance. These techniques are essential for lightweight training of massive LLMs.
+My project started with questions like **How can we take a general-purpose LLM and specialize it efficiently for a niche but practical task like Text-to-SQL?** I experimented with fine-tuning techniques, including **LoRA (Low-Rank Adaptation)**, which allowed me to train efficiently on limited hardware, and **quantization**, which reduced memory usage without significantly hurting performance. These techniques are essential for lightweight training of massive LLMs.
 
 Along the way, I gained a deeper understanding of:
 - **Prompt-to-SQL pipelines**: how models translate natural language into structured outputs.
 - **Parameter-efficient fine-tuning**: adapting large models without retraining billions of parameters.
 - **Evaluation challenges**: ensuring the generated SQL queries are reasonable and coherent.
 
-This project gave me a glimpse into practical and real-world applications of fine-tuned LLMs in domain-specific tasks, while also emphasizing the importance of efficiency in handling large models. 
+It also showed me how much efficiency matters when you work with large models.
 
 ## Technical Highlights
 
-To fine-tune `LLaMA-2-7B` for translating natural language questions into SQL queries, I combined several cutting-edge techniques that made this project efficient and scalable:
+To fine-tune `LLaMA-2-7B` for translating natural language questions into SQL queries on limited hardware, I combined a few techniques:
 
 ### LoRA (Low-Rank Adaptation)
-Instead of updating every parameter in the 7B-parameter LLaMA model, I used **LoRA** to inject a small number of trainable matrices into key attention and feed-forward layers. This drastically reduced training time and memory usage while still enabling the model to learn the task effectively.
+Instead of updating every parameter in the 7B-parameter LLaMA model, I used **LoRA** to inject a small number of trainable matrices into key attention and feed-forward layers. This cut training time and memory use a lot, while still letting the model learn the task.
 
 - Targeted modules: `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`
 - Benefits: Trainability on limited hardware, no full model overwrite
@@ -39,7 +39,7 @@ To further reduce the model's memory footprint, I loaded the model using **4-bit
 
 - Compute dtype: `float16` (balance between speed and precision)
 - Storage: 4-bit weights using `bitsandbytes` backend
-- Trade-off: Slight degradation in raw accuracy but vastly improved accessibility
+- Trade-off: a little less accuracy, in exchange for fitting on a free Colab GPU
 
 ### Dataset & Task
 I fine-tuned on the `ChrisHayduk/Llama-2-SQL-Dataset`, which includes natural language questions alongside their target SQL queries. The task is **causal language modeling (CLM)**, where the model learns to predict SQL completions based on the input prompt.
@@ -105,13 +105,13 @@ All core functionality (loading the tokenizer, quantized model loading, data pre
 Here are the 3 biggest things I learned from this project:
 
 1. **Fine-Tuning at Scale Is Possible**  
-   Using LoRA and quantization, I successfully fine-tuned a 7B-parameter LLaMA-2 model on limited hardware, unlocking powerful capabilities with limited compute.
+   Using LoRA and quantization, I fine-tuned a 7B-parameter LLaMA-2 model on limited hardware.
 
 2. **Accuracy Still Needs Work**  
    While the model outperforms the base version, it often generates incomplete or incorrect SQL queries. Fine-tuning helps, but smart evaluation and data quality matter just as much.
 
-3. **Building for Others Is Powerful**  
-   Creating an interactive Colab demo taught me how to make complex ML topics accessible by turning raw models into tools others can actually use.
+3. **Make It Easy for Others to Try**  
+   Building the Colab demo taught me how to turn a raw model into something other people can actually try.
 
 ## Get in Touch
 
